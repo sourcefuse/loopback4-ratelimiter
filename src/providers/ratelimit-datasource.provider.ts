@@ -2,12 +2,10 @@ import {CoreBindings, inject, Provider} from '@loopback/core';
 import {Getter, juggler} from '@loopback/repository';
 import {HttpErrors, RestApplication} from '@loopback/rest';
 import {MemcachedStore} from 'rate-limit-memcached';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore - rate-limit-mongo doesn't have type definitions
-import MongoStore = require('rate-limit-mongo');
 import {RedisStore, type RedisReply} from 'rate-limit-redis';
 import {TextDecoder} from 'util';
 import {RateLimitSecurityBindings} from '../keys';
+import {MongoStore} from '../stores/mongo.store';
 import {
   MemcachedClient,
   RateLimitMetadata,
@@ -47,11 +45,10 @@ export class RatelimitDatasourceProvider implements Provider<Store> {
       });
     }
     if (this.config?.type === 'MongoStore') {
-      const expireTimeMs = (opts.windowMs ?? var1 * var2) / var2;
       return new MongoStore({
         uri: this.config?.uri,
         collectionName: this.config?.collectionName,
-        expireTimeMs,
+        windowMs: opts.windowMs ?? var1 * var2,
       });
     }
 

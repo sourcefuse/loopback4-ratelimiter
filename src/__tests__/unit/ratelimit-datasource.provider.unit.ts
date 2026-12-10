@@ -1,6 +1,7 @@
 import {RestApplication} from '@loopback/rest';
 import {expect} from '@loopback/testlab';
 import {RatelimitDatasourceProvider} from '../../providers';
+import {MongoStore} from '../../stores';
 import {RateLimitOptions} from '../../types';
 
 describe('Rate Limit datasource Service', () => {
@@ -40,11 +41,9 @@ describe('Rate Limit datasource Service', () => {
         restApplication,
         config,
       ).value();
-      let result;
-      await ratelimitDatasourceProvider.then(value => {
-        result = value;
-      });
-      expect(result).to.have.properties(['dbOptions', 'expireTimeMs']);
+      const result = await ratelimitDatasourceProvider;
+      expect(result).to.be.instanceOf(MongoStore);
+      expect(() => JSON.stringify({store: result})).not.throw();
     });
 
     it('returns undefined if there is no redisDS', async () => {
