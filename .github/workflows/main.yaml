@@ -11,7 +11,17 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22, 24]
+        node-version: [22, 24, 26]
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -21,6 +31,8 @@ jobs:
         run: npm ci
       - name: Run Test Cases
         run: npm run test
+        env:
+          RATELIMIT_TEST_MONGO_URI: mongodb://localhost:27017/ratelimit-test
 
   npm_test:
     runs-on: ubuntu-latest
@@ -28,4 +40,4 @@ jobs:
     if: success()
     steps:
       - name: Final status
-        run: echo "✅ All tests passed for Node.js 22 and 24"
+        run: echo "✅ All tests passed for Node.js 22, 24 and 26"

@@ -6,3 +6,4 @@ index.*
 .eslintrc.js
 .cz-config.js
 commitlint.config.js
+src/release_notes/

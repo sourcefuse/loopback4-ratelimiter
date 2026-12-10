@@ -1,10 +1,8 @@
 import {Request, Response} from '@loopback/rest';
 import {Options} from 'express-rate-limit';
 import {MemcachedStore} from 'rate-limit-memcached';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore - rate-limit-mongo doesn't have type definitions
-import MongoStore = require('rate-limit-mongo');
 import {RedisStore} from 'rate-limit-redis';
+import {MongoStore} from './stores/mongo.store';
 import type {Redis as IORedis} from 'ioredis';
 import type Memcached from 'memcached';
 

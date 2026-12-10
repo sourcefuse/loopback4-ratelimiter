@@ -25,7 +25,7 @@
 
 ## Overview
 
-A simple loopback-next extension for rate limiting in loopback applications. This extension uses [express-rate-limit](https://github.com/nfriedly/express-rate-limit) under the hood with redis, memcache and mongodDB used as store for rate limiting key storage using [rate-limit-redis](https://github.com/wyattjoh/rate-limit-redis), [rate-limit-memcached](https://github.com/linyows/rate-limit-memcached) and [rate-limit-mongo](https://github.com/2do2go/rate-limit-mongo)
+A simple loopback-next extension for rate limiting in loopback applications. This extension uses [express-rate-limit](https://github.com/nfriedly/express-rate-limit) under the hood with redis, memcache and mongodDB used as store for rate limiting key storage using [rate-limit-redis](https://github.com/wyattjoh/rate-limit-redis), [rate-limit-memcached](https://github.com/linyows/rate-limit-memcached) and a built-in `MongoStore` (using the official [mongodb](https://www.npmjs.com/package/mongodb) driver). The built-in `MongoStore` replaces `rate-limit-mongo` and requires MongoDB 4.2 or later, as it uses `$$NOW` in a pipeline update. The record format (`counter` / `expirationDate`), the TTL index and the default collection (`expressRateRecords`) are unchanged, so existing data keeps working.
 
 ## Install
 
