@@ -44,11 +44,11 @@
     "!*/__tests__"
   ],
   "dependencies": {
-    "@loopback/boot": "^8.0.11",
-    "@loopback/context": "^8.0.10",
-    "@loopback/core": "^7.0.10",
-    "@loopback/repository": "^8.0.10",
-    "@loopback/rest": "^15.0.11",
+    "@loopback/boot": "^9.0.0",
+    "@loopback/context": "^9.0.0",
+    "@loopback/core": "^8.0.0",
+    "@loopback/repository": "^9.0.0",
+    "@loopback/rest": "^16.0.0",
     "express-rate-limit": "^8.3.1",
     "mongodb": "^7.8.0",
     "rate-limit-memcached": "^1.0.1",
@@ -94,6 +94,8 @@
     "typescript": "npm:@typescript/typescript6@~6.0.2"
   },
   "overrides": {
+    "@loopback/core": "$@loopback/core",
+    "@loopback/repository": "$@loopback/repository",
     "peerDependencies": {
       "loopback-connector-kv-redis": "^4.0.0",
       "memcached": "^2.2.2"
